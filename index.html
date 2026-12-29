@@ -44,10 +44,33 @@ button.on{background:#ff9fb2;border-color:#ff9fb2;color:#40101c}
 select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px}
 .pg+.pg{margin-top:28px;border-top:2px dashed #bbb;padding-top:28px}
 @media print{.pg{break-after:page;border:0!important;margin:0!important;padding:0!important}.pg:last-child{break-after:auto}}
+[hidden]{display:none!important}
+.hero{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding:30px;border-radius:34px;background:linear-gradient(120deg,#ffc9d6,#d6d2ff 55%,#bfeee4);color:#2d3561}
+.hero p{margin:0}.hero strong{display:block;font-size:clamp(30px,5vw,50px);font-weight:800;line-height:1.3}.hero button{margin-top:14px;border:0;background:#fff;color:#2d3561}
+.ring{width:150px;height:150px;border-radius:50%;background:radial-gradient(#fff 58%,transparent 59%),conic-gradient(#5563d6 calc(var(--v)*1%),#ffffffaa 0);display:grid;place-content:center;text-align:center}.ring b{font-size:30px;line-height:1.1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}.cards div{background:var(--card);border-radius:24px;padding:16px;border-bottom:6px solid var(--c);box-shadow:0 8px 22px #5563d614}.cards i{display:block;font-size:28px;font-style:normal}.cards b{display:block;font-size:24px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.duo h4{margin:0 0 10px;font-size:15px}
+button.bar{display:grid;grid-template-columns:1fr auto;width:100%;border:0;border-radius:12px;background:none;padding:6px;text-align:left}.bar em{font-style:normal}.bar u,.meter u{display:block;height:12px;border-radius:9px;text-decoration:none}.bar u{grid-column:1/-1;margin-top:4px}
+.cek{display:block;width:100%;margin:6px 0;padding:8px 12px;text-align:left;border-radius:14px}button.cek{background:#fff0cc;border-color:#ffd36b;color:#4a3500}
+.meter{background:var(--line);border-radius:9px}.meter u{background:linear-gradient(90deg,#7fd6b5,#5563d6)}
+@media print{#dash{display:none!important}}
+@media screen{
+aside{background:linear-gradient(175deg,#fff0f4,#f0efff 45%,#e9faf4);border:2px solid #fff;border-radius:30px;padding:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:6px 10px;margin-bottom:6px;border-radius:22px;background:linear-gradient(120deg,#ffc9d6,#d6d2ff)}.brand i{font-style:normal;font-size:28px;transform:rotate(-8deg)}.brand b{display:block;font-size:17px;line-height:1.2}.brand small{font-size:11px}
+aside h3{--c:#ffd9e2;display:table;margin:8px 2px 3px!important;padding:2px 12px;border-radius:99px;background:var(--c);color:#2d3561;font-size:11px}
+aside h3:nth-of-type(2){--c:#ffe9b0}aside h3:nth-of-type(3){--c:#dcd9ff}aside h3:nth-of-type(4){--c:#c6f0df}
+#nav button{--c:#ffd9e2;display:flex;align-items:center;gap:10px;padding:3px 10px 3px 4px;margin:2px 0;background:#ffffffb8;border:2px solid transparent;border-radius:18px;transition:transform .15s,background .15s}
+#nav h3:nth-of-type(2)~button{--c:#ffe9b0}#nav h3:nth-of-type(3)~button{--c:#dcd9ff}#nav h3:nth-of-type(4)~button{--c:#c6f0df}
+#nav button i{flex:none;width:28px;height:28px;border-radius:10px;background:var(--c);display:grid;place-items:center;font-style:normal;font-size:17px}
+#nav button:hover{background:#fff;transform:translateX(4px)}#nav button:hover i{transform:rotate(-10deg) scale(1.1)}
+#nav button.on{background:linear-gradient(100deg,#5563d6,#8a5fd0);color:#fff;box-shadow:0 8px 18px #5563d655}#nav button.on i{background:#fff}
+#nav button.on:after{content:"✦";margin-left:auto}}
+@media screen and (max-width:780px){aside{max-height:none}#nav{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}#nav h3{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#nav button,#nav button:hover,#nav button:hover i{transition:none;transform:none}}
 </style></head><body><main>
-<aside><nav id="nav"></nav></aside><div>
+<aside><div class="brand"><i aria-hidden="true">🎒</i><div><b>Lapor BHP</b><small>Teman pengurus barang</small></div></div><nav id="nav" aria-label="Menu utama"></nav></aside><div>
 <header><h1>Lapor BHP Sekolah</h1><p>Isi sekali, semua dokumen pelaporan barang habis pakai tersusun sendiri.</p></header>
-<div class="stats" id="stats"></div><div id="edit"></div><div id="filter"></div><div id="paper"></div>
+<div class="stats" id="stats"></div><div id="dash"></div><div id="edit"></div><div id="filter"></div><div id="paper"></div>
 </div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -188,16 +211,26 @@ const pages=(G,f)=>G.map(g=>`<section class="pg">${f(g)}</section>`).join('')||'
 const sum=(L,f)=>L.reduce((a,x)=>a+f(x),0);
 const foot=(span,v)=>`<tr><th colspan="${span}">Jumlah</th>${v.map(x=>`<th class="r">${x===''?'':n(x)}</th>`).join('')}</tr>`;
 const total=()=>shown().reduce((a,x)=>a+x.jml*x.harga,0);
+function dash(){const L=list(),tot=sum(L,x=>x.jml*x.harga),m=sum(L,x=>+x.jml),k=sum(L,x=>+x.keluar),pct=m?Math.round(k/m*100):0;
+const by=Object.entries(L.reduce((a,x)=>(a[x.rek]=(a[x.rek]||0)+x.jml*x.harga,a),{})).sort((a,b)=>b[1]-a[1]),max=by[0]?.[1]||1;
+const kosong=['sekolah','npsn','kepala','bend','pengurus'].filter(f=>!S.id[f]),salah=L.filter(x=>+x.keluar>+x.jml||+x.jml<=0||+x.harga<=0),th=(S.tahunan.periode.match(/\d{4}/)||[''])[0];
+const C=[[L.length,`${L.length} barang pada periode ini`,'Belum ada barang pada periode ini','pdf'],[!kosong.length,'Identitas sudah lengkap','Lengkapi: '+kosong.map(f=>ID[f][0]).join(', '),'id'],[k>0,'Barang keluar sudah diisi','Jumlah barang keluar belum diisi','item'],[!salah.length,'Jumlah dan harga wajar','Periksa: '+salah.map(x=>x.nama).join(', '),'item'],[th==S.id.tahun,'Tahun sama dengan rekap Excel',`Periode ${S.id.tahun}, rekap Excel ${th||'tanpa tahun'}. Pastikan tahunnya benar`,'id']];
+const ok=C.filter(c=>c[0]).length,skor=Math.round(ok/C.length*100),W=['#ff9fb2','#9aa4ee','#7fd6b5','#ffd36b','#8fd0f5','#c9a7f5','#ffb38a'];
+return `<div class="hero"><div><p>Realisasi BHP ${esc(BLN[S.id.bulan-1]||'')} ${esc(S.id.tahun)}</p><strong>Rp ${n(tot)}</strong><p>${L.length} barang dalam ${groups(L).length} kelompok dokumen</p><button data-p="pdf">📥 Impor PDF</button> <button data-go="">🧾 Lihat dokumen</button></div><div class="ring" style="--v:${skor}"><b>${skor}%</b><span>siap lapor</span></div></div>
+<div class="cards">${[['📦','Barang masuk',m],['📤','Barang keluar',k],['🗄️','Sisa persediaan',m-k],['💰','Nilai sisa (Rp)',sum(L,x=>(x.jml-x.keluar)*x.harga)]].map((c,i)=>`<div style="--c:${W[i]}"><i>${c[0]}</i>${c[1]}<b>${n(c[2])}</b></div>`).join('')}</div>
+<div class="duo"><div class="box"><h4>Belanja per kode rekening</h4>${by.map(([r,v],i)=>`<button class="bar" data-go="${esc(r)}"><span>${esc(namaRek(r)||r)}</span><em>Rp ${n(v)}</em><u style="width:${v/max*100}%;background:${W[i%7]}"></u></button>`).join('')||'<p>Impor PDF untuk melihat grafik.</p>'}</div>
+<div class="box"><h4>Pemeriksaan otomatis</h4>${C.map(c=>c[0]?`<p class="cek">✅ ${c[1]}</p>`:`<button class="cek" data-p="${c[3]}">⚠️ ${esc(c[2])}</button>`).join('')}<h4>Pemakaian barang: ${pct}%</h4><div class="meter"><u style="width:${Math.min(pct,100)}%"></u></div></div></div>`}
 function filters(){const el=$('#filter');if(tab>3){el.innerHTML='';return}
 if(tab==3&&S.bast){el.innerHTML='<div class="box">Menampilkan berita acara hasil impor. <button id="back">Pakai data BHP</button></div>';return}
 const L=list(),sel=(k,label,nm)=>{const v=[...new Set(L.map(x=>x[k]))].sort();if(FL[k]&&!v.includes(FL[k]))FL[k]='';return`<label>${label}<select data-fl="${k}"><option value="">Semua</option>${v.map(o=>`<option value="${esc(o)}" ${FL[k]==o?'selected':''}>${esc(nm(o))}</option>`).join('')}</select></label>`};
 el.innerHTML=`<div class="box grid">${sel('tgl','Tanggal',tg)}${sel('keg','Kode kegiatan',o=>o+' '+namaKeg(o))}${sel('rek','Kode rekening',o=>kode(o)+' '+namaRek(o))}</div>`}
-function view(){filters();const L=shown();$('#paper').className=tab==3?'bast':'';let g=$('#pg');if(!g){g=document.createElement('style');g.id='pg';document.head.append(g)}g.textContent=tab==3?'@media print{@page{size:210mm 330mm;margin:12mm}}':'';$('#paper').innerHTML=DOC[tab][1]();$('#stats').innerHTML=[['Realisasi ditampilkan','Rp '+n(total())],['Jenis barang',L.length],['Sudah keluar',n(L.reduce((a,x)=>a+ +x.keluar,0))],['Sisa persediaan',n(L.reduce((a,x)=>a+(x.jml-x.keluar),0))]].map(s=>`<div>${s[0]}<b>${s[1]}</b></div>`).join('')}
+function view(){const home=panel=='home';$('#dash').hidden=!home;['header','.stats','#filter','#paper'].forEach(q=>$(q).hidden=home);if(home){$('#dash').innerHTML=dash();return}filters();const L=shown();$('#paper').className=tab==3?'bast':'';let g=$('#pg');if(!g){g=document.createElement('style');g.id='pg';document.head.append(g)}g.textContent=tab==3?'@media print{@page{size:210mm 330mm;margin:12mm}}':'';$('#paper').innerHTML=DOC[tab][1]();$('#stats').innerHTML=[['Realisasi ditampilkan','Rp '+n(total())],['Jenis barang',L.length],['Sudah keluar',n(L.reduce((a,x)=>a+ +x.keluar,0))],['Sisa persediaan',n(L.reduce((a,x)=>a+(x.jml-x.keluar),0))]].map(s=>`<div>${s[0]}<b>${s[1]}</b></div>`).join('')}
 const F=[['tgl','Tanggal','date'],['keg','Kode kegiatan'],['rek','Kode rekening'],['bukti','No. bukti'],['idb','ID barang'],['nama','Uraian'],['jml','Masuk','number'],['keluar','Keluar','number'],['harga','Harga satuan','number']];
-let panel='';
+let panel='home';
 function editor(){$('#edit').innerHTML=panel=='id'?`<div class="box grid">${Object.keys(ID).map(k=>`<label>${ID[k][0]}<input data-k="${k}" value="${esc(S.id[k])}" ${k=='tgl'||k=='bast_tgl'?'type="date"':''}></label>`).join('')}</div><div class="box grid">${[...new Set(S.items.flatMap(x=>[x.rek,x.keg]))].filter(Boolean).map(c=>`<label>${c.startsWith('5.')?'Uraian rekening':'Uraian kegiatan'} ${esc(c)}<input data-nm="${esc(c)}" value="${esc(c.startsWith('5.')?namaRek(c):namaKeg(c))}"></label>`).join('')}</div>`:panel=='item'?`<div class="box"><button id="add">Tambah barang</button> <button id="all">Tandai semua sudah keluar</button> <button id="reset">Kembalikan data awal</button><table><tr>${F.map(f=>`<th>${f[1]}</th>`).join('')}<th></th></tr>${S.items.map((x,i)=>`<tr>${F.map(f=>`<td><input aria-label="${f[1]}" data-i="${i}" data-f="${f[0]}" type="${f[2]||'text'}" value="${esc(x[f[0]])}" ${f[0]=='nama'?'style="min-width:200px"':''}></td>`).join('')}<td><button data-del="${i}" aria-label="Hapus baris">✕</button></td></tr>`).join('')}</table></div>`:panel=='pdf'?`<div class="box"><label class="drop"><b>Tarik atau pilih PDF</b><br>Rekap BHP bulanan atau berita acara serah terima. Jenisnya dikenali otomatis.<input type="file" id="pdf" accept=".pdf" hidden></label><p id="msg" role="status">${esc(msg)}</p></div>`:panel=='xls'?`<div class="box"><label class="drop"><b>Pilih Excel rekap barang tahunan</b><input type="file" id="file" accept=".xlsx,.xls" hidden></label></div>`:panel=='info'?`<div class="box" role="status">${esc(msg)}</div>`:''}
 function nav(){const t=(i,l)=>`<button data-t="${i}" class="${!panel&&i==tab?'on':''}">${l}</button>`,p=(k,l)=>`<button data-p="${k}" class="${panel==k?'on':''}">${l}</button>`;
-$('#nav').innerHTML=`<h3>1. Masukkan data</h3>${p('pdf','📥 Impor PDF')}${p('xls','📗 Impor rekap Excel')}<h3>2. Lengkapi</h3>${p('id','🏫 Identitas sekolah')}${p('item','📦 Barang masuk dan keluar')}<h3>3. Periksa dokumen</h3>${[0,3,2,1,5,4].map(i=>t(i,['🧾','📋','📤','🤝','🗂️','🧮'][i]+' '+DOC[i][0])).join('')}<h3>4. Hasilkan</h3><button id="xlsx">📊 Excel persediaan (F4)</button><button id="bpdf">📄 PDF berita acara (F4)</button>`}
+$('#nav').innerHTML=`${p('home','🏠 Dashboard')}<h3>1. Masukkan data</h3>${p('pdf','📥 Impor PDF')}${p('xls','📗 Impor rekap Excel')}<h3>2. Lengkapi</h3>${p('id','🏫 Identitas sekolah')}${p('item','📦 Barang masuk dan keluar')}<h3>3. Periksa dokumen</h3>${[0,3,2,1,5,4].map(i=>t(i,['🧾','📋','📤','🤝','🗂️','🧮'][i]+' '+DOC[i][0])).join('')}<h3>4. Hasilkan</h3><button id="xlsx">📊 Excel persediaan (F4)</button><button id="bpdf">📄 PDF berita acara (F4)</button>`;
+document.querySelectorAll('#nav button').forEach(b=>{const t=b.textContent,i=t.indexOf(' ');b.innerHTML=`<i aria-hidden="true">${t.slice(0,i)}</i><span>${t.slice(i+1)}</span>`})}
 let msg='';
 const say=m=>{msg=m;const e=$('#msg');if(e)e.textContent=m};
 async function readPDF(f){try{say('Membaca PDF…');const d=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,pages=[];for(let i=1;i<=d.numPages;i++)pages.push((await(await d.getPage(i)).getTextContent()).items);
@@ -215,7 +248,7 @@ document.addEventListener('dragover',e=>e.preventDefault());document.addEventLis
 const alertBox=m=>{panel='info';msg=m;editor();nav()};
 let armed=0;
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.t){tab=+d.t;panel='';editor();nav()}else if(d.p){panel=d.p;msg='';editor();nav()}else if(b.id=='xlsx')unduh();else if(b.id=='bpdf')unduhBA();else if(b.id=='back')S.bast=null;
+if(d.t){tab=+d.t;panel='';editor();nav()}else if(d.p){panel=d.p;msg='';editor();nav()}else if(b.id=='xlsx')unduh();else if(b.id=='bpdf')unduhBA();else if(b.id=='back')S.bast=null;else if(d.go!==undefined){tab=0;panel='';FL.tgl=FL.keg='';FL.rek=d.go;editor();nav()}
 else if(d.del){S.items.splice(+d.del,1);editor()}
 else if(b.id=='add'){S.items.push({tgl:`${S.id.tahun}-${String(S.id.bulan).padStart(2,'0')}-01`,keg:'',rek:'',bukti:'',idb:'',nama:'',jml:0,keluar:0,harga:0});editor()}
 else if(b.id=='all'){list().forEach(x=>x.keluar=x.jml);editor()}
