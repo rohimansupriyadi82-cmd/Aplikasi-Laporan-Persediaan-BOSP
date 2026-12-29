@@ -1,0 +1,227 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Lapor BHP Sekolah</title>
+<meta name="claude:search" content="Aplikasi laporan barang habis pakai (BHP) sekolah. Isi belanja bulanan atau impor rekap Excel, lalu lihat rekap realisasi, persediaan, rincian keluar, dan berita acara serah terima dalam format resmi siap cetak.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef7f5;--card:#fff;--ink:#17323a;--mute:#5b757b;--line:#d3e6e3;--teal:#0f7c78;--sun:#ffd36b;--coral:#f08a75;--sky:#dcecff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;max-width:1360px;margin:auto;padding:16px;align-items:start}
+aside{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+aside h3{font-size:12px;color:var(--mute);margin:14px 6px 4px}aside h3:first-child{margin-top:0}
+@media(max-width:780px){main{grid-template-columns:1fr}aside{position:static}}
+header{background:linear-gradient(115deg,#0f7c78,#2b8fb3);color:#fff;border-radius:24px 24px 6px 24px;padding:24px;border-bottom:8px solid var(--sun)}
+h1{margin:0;font-size:30px;font-weight:800}header p{margin:4px 0 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.stats div{flex:1;min-width:150px;padding:12px 16px;border-radius:14px;background:var(--sky)}.stats b{display:block;font-size:22px}
+nav button{display:block;width:100%;text-align:left;margin:3px 0;border-radius:10px;border-color:transparent}
+.drop{display:block;border:2px dashed var(--teal);border-radius:14px;padding:28px;text-align:center;cursor:pointer}
+button,label.btn{font:600 13px 'Plus Jakarta Sans',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer}
+button.on{background:var(--coral);border-color:var(--coral);color:#2b110b}
+:focus-visible{outline:3px solid var(--sun)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.grid label{font-size:12px;color:var(--mute)}
+input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px}
+.box table{border-collapse:collapse;min-width:900px;width:100%}.box td,.box th{padding:3px;text-align:left;font-size:12px}
+#paper{--p:#fff;--t:#111;background:var(--p);color:var(--t);font:11px/1.4 Arial,sans-serif;padding:28px;overflow-x:auto;border-radius:6px}
+#paper h2{text-align:center;font-size:14px;margin:0 0 10px}
+#paper table{width:100%;border-collapse:collapse;margin:10px 0}#paper td,#paper th{border:1px solid #222;padding:4px;vertical-align:top}#paper th{background:#e4e0cd}
+#paper .plain td{border:0;padding:1px 4px}
+.r{text-align:right}.sign{display:flex;justify-content:space-between;gap:20px;margin-top:28px;text-align:center}.sign div{min-width:200px}.sign u{display:block;margin-top:60px;font-weight:700}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:#fff}header,.stats,aside,.box{display:none!important}main{display:block;padding:0;max-width:none}#paper{padding:0;overflow:visible}tr{break-inside:avoid}#paper th{print-color-adjust:exact}}
+@media screen{
+:root{color-scheme:light;--bg:#f6fbff;--card:#fff;--ink:#2d3561;--mute:#6b7299;--line:#e3e8fb;--teal:#5563d6}
+body{background:radial-gradient(circle at 8% 0,#ffe3ec 0,transparent 35%),radial-gradient(circle at 95% 15%,#d8f5ea 0,transparent 40%),radial-gradient(circle at 50% 100%,#fff1c9 0,transparent 45%),var(--bg);min-height:100vh}
+header{background:linear-gradient(115deg,#ffd1dc,#d9d6ff 50%,#c4f0ff);color:var(--ink);border:0;border-radius:32px 32px 32px 8px;position:relative;overflow:hidden}
+header:after{content:"📦 📝 ✏️";position:absolute;right:20px;bottom:10px;font-size:38px;transform:rotate(-6deg)}
+header h1,header p{position:relative;max-width:70%}
+aside{border-radius:26px;box-shadow:0 10px 30px #5563d61a}
+nav button{border-radius:99px;padding:10px 14px;transition:background .15s}nav button:hover{background:#eef0ff}
+button.on{background:#ff9fb2;border-color:#ff9fb2;color:#40101c}
+.stats div{border-radius:22px 22px 22px 6px;background:#dff3ff}.stats div:nth-child(2){background:#e4f8ea}.stats div:nth-child(3){background:#fff0cc}.stats div:nth-child(4){background:#ffe4ea}
+.box{border-radius:22px}.drop{background:#f3f4ff;border-radius:22px;border-color:#9aa4ee}.drop:before{content:"📥";display:block;font-size:40px}
+#paper{box-shadow:0 12px 34px #5563d626}#paper th{background:#e8ebff}}
+#paper.bast{max-width:640px;margin:auto;font-size:12px;padding:36px 22px}#paper.bast th{background:none;font-weight:400;text-align:left}#paper.bast td{padding:7px}
+select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px}
+.pg+.pg{margin-top:28px;border-top:2px dashed #bbb;padding-top:28px}
+@media print{.pg{break-after:page;border:0!important;margin:0!important;padding:0!important}.pg:last-child{break-after:auto}}
+</style></head><body><main>
+<aside><nav id="nav"></nav></aside><div>
+<header><h1>Lapor BHP Sekolah</h1><p>Isi sekali, semua dokumen pelaporan barang habis pakai tersusun sendiri.</p></header>
+<div class="stats" id="stats"></div><div id="edit"></div><div id="filter"></div><div id="paper"></div>
+</div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+function parseBHP(pages){
+  const out=[];let bulan,tahun;
+  for(const it of pages){
+    const t=it.map(i=>({s:i.str.trim(),x:i.transform[4],y:i.transform[5]})).filter(i=>i.s);
+    const per=t.map(i=>i.s).join(' ').match(/BULAN\s*:\s*([A-Za-z]+)\s*TAHUN\s*:\s*(\d{4})/i);
+    if(per){bulan='januari februari maret april mei juni juli agustus september oktober november desember'.split(' ').indexOf(per[1].toLowerCase())+1;tahun=per[2]}
+    const A=t.filter(i=>/^\d{2}-\d{2}-\d{4}/.test(i.s)).map(a=>{
+      const line=t.filter(i=>Math.abs(i.y-a.y)<4).sort((p,q)=>p.x-q.x),w=line.map(i=>i.s).join(' ').split(/\s+/);
+      const f=r=>w.find(v=>r.test(v))||'';
+      const idb=line.find(i=>/^\d{7,9}$/.test(i.s));
+      const num=line.filter(i=>idb&&i.x>idb.x&&/^\d{1,3}(\.\d{3})*$|^\d+$/.test(i.s)).slice(-3);
+      return{a,idb,num,nama:[],r:{tgl:w[0].split('-').reverse().join('-'),keg:f(/^\d\d\.\d\d\.\d\d\.?$/),rek:f(/^5\.\d\.\d\d\./),bukti:f(/^[A-Z]{2,5}\d+$/),idb:idb?idb.s:''}}});
+    for(const i of t){
+      let best;for(const q of A)if(q.idb&&q.num.length==3&&i.x>q.idb.x+20&&i.x<q.num[0].x-5&&Math.abs(i.y-q.a.y)<=10&&(!best||Math.abs(i.y-q.a.y)<Math.abs(i.y-best.a.y)))best=q;
+      if(best)best.nama.push(i)}
+    for(const q of A){if(q.num.length<3)continue;const[j,h,tot]=q.num.map(i=>+i.s.replace(/\./g,''));
+      out.push({...q.r,nama:q.nama.sort((a,b)=>b.y-a.y||a.x-b.x).map(i=>i.s).join(' '),jml:j,keluar:0,harga:h,beda:j*h!==tot})}
+  }
+  return{items:out,bulan,tahun};
+}
+function sheetBHP(wb,name,g,id,periode,tanggal,namaRek,namaKeg){
+  const L=g.L,ws=wb.addWorksheet(name,{views:[{state:'frozen',ySplit:10}],pageSetup:{paperSize:14,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'9:10',horizontalCentered:true,margins:{left:.3,right:.3,top:.5,bottom:.5,header:.2,footer:.2}}});
+  ws.columns=[5,12,18,10,11,38,13,9,15,9,15,9,15].map(width=>({width}));
+  const title=(r,v)=>{ws.mergeCells(r,1,r,13);const c=ws.getCell(r,1);c.value=v;c.font={bold:true,size:13};c.alignment={horizontal:'center'}};
+  title(1,'LAPORAN BARANG PERSEDIAAN '+namaRek(g.rek).toUpperCase());title(2,periode);
+  [['Nama Sekolah',id.sekolah],['Desa/Kecamatan',id.desa],['Kabupaten/Kota',id.kab],['Provinsi',id.prov],['NPSN',id.npsn]].forEach((p,i)=>{ws.getCell(3+i,1).value=p[0];ws.getCell(3+i,3).value=': '+(p[1]||'')});
+  ws.getCell('A8').value='Sumber Dana: BOSP Reguler Perubahan';
+  [['Kode Rekening',g.rek+' '+namaRek(g.rek)],['Kode Kegiatan',g.keg+' '+namaKeg(g.keg)],['Tanggal Belanja',g.tgl.split('-').reverse().join('-')]].forEach((p,i)=>{ws.getCell(3+i,7).value=p[0];ws.getCell(3+i,9).value=': '+p[1]});
+  const thin={style:'thin'},box={top:thin,left:thin,bottom:thin,right:thin};
+  const style=(r,head)=>{for(let c=1;c<=13;c++){const x=ws.getCell(r,c);x.border=box;x.alignment={vertical:'middle',wrapText:true,...(head?{horizontal:'center'}:{})};if(head){x.font={bold:true};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFD9EDEA'}}}}};
+  ['No','Tanggal','Kode Rekening','No. Bukti','ID Barang','Nama Barang','Harga Satuan (Rp)'].forEach((h,i)=>{ws.mergeCells(9,i+1,10,i+1);ws.getCell(9,i+1).value=h});
+  [['Masuk',8],['Keluar',10],['Sisa',12]].forEach(([h,c])=>{ws.mergeCells(9,c,9,c+1);ws.getCell(9,c).value=h;ws.getCell(10,c).value='Jumlah';ws.getCell(10,c+1).value='Nilai (Rp)'});
+  style(9,1);style(10,1);
+  L.forEach((x,i)=>{const r=11+i,j=+x.jml||0,k=+x.keluar||0,h=+x.harga||0;
+    ws.getRow(r).values=[i+1,x.tgl.split('-').reverse().join('-'),x.rek,x.bukti,x.idb,x.nama,h,j,{formula:`H${r}*G${r}`,result:j*h},k,{formula:`J${r}*G${r}`,result:k*h},{formula:`H${r}-J${r}`,result:j-k},{formula:`L${r}*G${r}`,result:(j-k)*h}];
+    style(r);ws.getCell(r,10).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF2CC'}};
+    ws.getCell(r,10).dataValidation={type:'whole',operator:'between',formulae:[0,`H${r}`],showErrorMessage:true,error:'Keluar harus antara 0 dan jumlah masuk'}});
+  const e=10+L.length,T=e+1;ws.mergeCells(T,1,T,7);ws.getCell(T,1).value='JUMLAH';
+  'HIJKLM'.split('').forEach((c,n)=>{const res=L.reduce((a,x)=>{const j=+x.jml||0,k=+x.keluar||0,h=+x.harga||0;return a+[j,j*h,k,k*h,j-k,(j-k)*h][n]},0);ws.getCell(c+T).value={formula:`SUM(${c}11:${c}${e})`,result:res}});
+  style(T);ws.getRow(T).font={bold:true};
+  for(let r=11;r<=T;r++)for(let c=7;c<=13;c++)ws.getCell(r,c).numFmt='#,##0';
+  const s=T+3,put=(r,a,b)=>{ws.getCell(r,2).value=a;ws.getCell(r,10).value=b};
+  put(s,'Menyetujui,',`${id.tempat}, ${tanggal}`);put(s+1,'Kepala Sekolah','Pengurus Barang,');put(s+5,id.kepala,id.pengurus||'……………………');put(s+6,'NIP. '+id.nipk,'NIP. '+id.nipp);
+  ws.getRow(s+5).font={bold:true,underline:true};
+  ws.pageSetup.printArea=`A1:M${s+6}`;
+  return T;
+}
+function buildXlsx(ExcelJS,G,id,periode,tanggal,namaRek,namaKeg){
+  const wb=new ExcelJS.Workbook(),R=wb.addWorksheet('Ringkasan',{pageSetup:{paperSize:14,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  R.columns=[5,42,14,14,16,16,16].map(width=>({width}));
+  R.addRow(['RINGKASAN PERSEDIAAN '+periode]);R.addRow([]);R.addRow(['No','Kode Rekening','Kegiatan','Tanggal','Masuk (Rp)','Keluar (Rp)','Sisa (Rp)']);
+  G.forEach((g,i)=>{const name=`${i+1}. ${g.rek.slice(-4)} ${g.keg}`.slice(0,31),T=sheetBHP(wb,name,g,id,periode,tanggal,namaRek,namaKeg);
+    const v=k=>g.L.reduce((a,x)=>a+(k=='m'?+x.jml:k=='k'?+x.keluar:x.jml-x.keluar)*x.harga,0),ref=(c,k)=>({formula:`'${name}'!${c}${T}`,result:v(k)});
+    R.addRow([i+1,g.rek+' '+namaRek(g.rek),g.keg,g.tgl.split('-').reverse().join('-'),ref('I','m'),ref('K','k'),ref('M','s')])});
+  const e=R.rowCount,t=R.addRow(['','JUMLAH','','',...['E','F','G'].map((c,i)=>({formula:`SUM(${c}4:${c}${e})`,result:G.flatMap(g=>g.L).reduce((a,x)=>a+[+x.jml,+x.keluar,x.jml-x.keluar][i]*x.harga,0)}))]);
+  [3,t.number].forEach(r=>R.getRow(r).font={bold:true});R.getCell('A1').font={bold:true,size:13};
+  for(let r=3;r<=t.number;r++)for(let c=1;c<=7;c++){const x=R.getCell(r,c),b={style:'thin'};x.border={top:b,left:b,bottom:b,right:b};if(c>4)x.numFmt='#,##0'}
+  return wb;
+}
+if(typeof module!='undefined')module.exports={parseBHP,buildXlsx};
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL='Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'.split(' ');
+function lines(items){const L=[];for(const i of items){const s=i.str.trim();if(!s)continue;const x=i.transform[4],y=i.transform[5];let l=L.find(q=>Math.abs(q.y-y)<3);if(!l)L.push(l={y,c:[]});l.c.push({s,x})}
+  return L.sort((a,b)=>b.y-a.y).map(l=>{l.c.sort((a,b)=>a.x-b.x);l.t=l.c.map(i=>i.s).join(' ');return l})}
+function parseId(pages){const o={};
+  for(const it of pages){const L=lines(it);
+    for(const[k,r]of[['sekolah',/^Nama Sekolah/i],['desa',/^Desa ?\/ ?Kecamatan/i],['kab',/^Kabupaten ?\/ ?Kota/i],['prov',/^Provinsi/i],['npsn',/^NPSN/i]]){const l=L.find(l=>r.test(l.t));if(l){const v=l.t.replace(r,'').replace(/^\s*:\s*/,'').replace(/\s*\bBHP$/,'').trim();if(v)o[k]=v}}
+    const all=L.flatMap(l=>l.c.map(c=>({...c,y:l.y}))),mid=420;
+    for(const a of all.filter(c=>/^NIP/i.test(c.s))){const right=a.x>mid,same=c=>(c.x>mid)==right;
+      const nip=all.filter(c=>Math.abs(c.y-a.y)<3&&same(c)).map(c=>c.s).join('').replace(/\D/g,'');
+      const nm=all.filter(c=>same(c)&&c.y>a.y+5&&c.y<a.y+45).sort((p,q)=>p.y-q.y)[0];
+      if(nm){o[right?'bend':'kepala']=nm.s;if(nip)o[right?'nipb':'nipk']=nip}}
+    for(const l of L){const m=l.t.match(/([^,]+),\s*(\d{1,2}) ([A-Za-z]+) (\d{4})/);if(m){const b=BL.findIndex(x=>x.toLowerCase()==m[3].toLowerCase());if(b>=0){o.tempat=m[1].replace(/^.*?Kec\.\s*/,'').trim();o.tgl=`${m[4]}-${String(b+1).padStart(2,'0')}-${m[2].padStart(2,'0')}`}}}}
+  return o}
+function parseBAST(pages){const L=pages.flatMap(lines),o={},rows=[],P={Nama:[],NIP:[],Jabatan:[]};
+  for(const l of L){const d=l.t.match(/Tanggal\s+(\d+)\s+Bulan\s+(\w+)\s+Tahun\s+(\d{4})/i);if(d){const b=BL.findIndex(x=>x.toLowerCase()==d[2].toLowerCase());if(b>=0)o.bast_tgl=`${d[3]}-${String(b+1).padStart(2,'0')}-${d[1].padStart(2,'0')}`}
+    const f=l.t.match(/^(Nama|NIP|Jabatan)\s*:\s*(.*)$/);if(f)P[f[1]].push(f[2].trim());
+    const r=l.t.match(/^\d+\s+(.+?)\s+(\d[\d,]*\.\d{2})$/);if(r)rows.push([r[1],+r[2].replace(/,/g,'')])}
+  [['kepala','nipk','jab1'],['pengurus','nipp','jab2']].forEach((k,i)=>{['Nama','NIP','Jabatan'].forEach((f,j)=>{if(P[f][i])o[k[j]]=P[f][i]})});
+  return{id:o,rows}}
+const opening=t=>{const d=new Date(t+'T00:00');return`Kami yang bertanda tangan dibawah ini. Pada hari ini ${HARI[d.getDay()]} Tanggal ${d.getDate()} Bulan ${BL[d.getMonth()]} Tahun ${d.getFullYear()}.`};
+const T1='PIHAK PERTAMA menyerahkan barang kepada PIHAK KEDUA, dan PIHAK KEDUA menyatakan telah',T2='menerima barang dari PIHAK PERTAMA berupa daftar terlampir..',E1='Demikianlah berita acara serah terima barang ini di perbuat oleh kedua belah pihak, adapun barang-',E2='barang tersebut dalam keadaan baik dan cukup sejak penandatanganan berita acara ini.';
+function bastPDF(J,id,rows,doc){const d=doc||new J({unit:'pt',format:[595.28,935.43]});if(doc)d.addPage([595.28,935.43]);
+  const w=(s,x,y,b,z=11,o)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z);d.text(String(s||''),x,y,o)};
+  w('BERITA ACARA SERAH TERIMA BARANG',297.6,58,1,14,{align:'center'});w(opening(id.bast_tgl),21,102);
+  const party=(y,n,nip,j,k)=>{w('Nama',20,y);w(':',106,y);w(n,112,y,1);w('NIP',20,y+20);w(': '+(nip||''),106,y+20);w('Jabatan',20,y+41);w(': '+(j||''),106,y+41);w('Selanjutnya disebut '+k,20,y+82)};
+  party(148,id.kepala,id.nipk,id.jab1,'PIHAK PERTAMA');party(266,id.pengurus,id.nipp,id.jab2,'PIHAK KEDUA');
+  w(T1,21,368);w(T2,21,389);
+  let y=425;const row=(c,h)=>{d.setLineWidth(.7);[[21,185],[206,184],[390,184]].forEach(([x,W],i)=>{d.rect(x,y,W,h);if(c[i]!==undefined){d.setFont('helvetica','normal');d.setFontSize(11);const t=d.splitTextToSize(String(c[i]),W-12);d.text(t,x+7,y+h/2+4-(t.length-1)*6)}});y+=h};
+  row(['No','Nama Barang','Jumlah'],28);row([],17);
+  rows.forEach((r,i)=>{if(y>880){d.addPage([595.28,935.43]);y=40}row([i+1,r[0],(+r[1]).toFixed(2)],30.5)});
+  if(y>750){d.addPage([595.28,935.43]);y=30}
+  w(E1,21,y+24);w(E2,21,y+40);y+=68;
+  w('Yang Menyerahkan:',66,y);w('Yang Menerima:',370,y);w('PIHAK PERTAMA',66,y+15);w('PIHAK KEDUA',370,y+15);
+  const s=(x,n,nip)=>{w(n,x,y+80,1);d.line(x,y+82,x+Math.max(d.getTextWidth(String(n||'')),120),y+82);w('NIP. '+(nip||''),x,y+95)};s(69,id.kepala,id.nipk);s(373,id.pengurus,id.nipp);
+  return d}
+if(typeof module!='undefined')module.exports={parseId,parseBAST,bastPDF};
+const SEED={"items": [{"tgl": "2026-12-08", "keg": "07.05.01.", "rek": "5.1.02.01.01.0027", "bukti": "BNU58", "idb": "12016352", "nama": "Materai 10rb", "jml": 70, "keluar": 0, "harga": 11000}, {"tgl": "2026-12-08", "keg": "03.05.02.", "rek": "5.1.02.01.01.0037", "bukti": "BNU60", "idb": "12063531", "nama": "Antangin Syrup", "jml": 7, "keluar": 0, "harga": 50000}, {"tgl": "2026-12-08", "keg": "03.05.02.", "rek": "5.1.02.01.01.0037", "bukti": "BNU60", "idb": "12231718", "nama": "Isi Kotak P3K (Kain Kasa, Perban, Obat Merah, Revanol, Plester, Mitela, Kapas)", "jml": 3, "keluar": 0, "harga": 500000}, {"tgl": "2026-12-08", "keg": "03.05.02.", "rek": "5.1.02.01.01.0037", "bukti": "BNU60", "idb": "12063373", "nama": "Paracetamol Syrup 120 Mg", "jml": 5, "keluar": 0, "harga": 20000}, {"tgl": "2026-12-08", "keg": "03.05.02.", "rek": "5.1.02.01.01.0037", "bukti": "BNU60", "idb": "12063534", "nama": "Anti Radang", "jml": 6, "keluar": 0, "harga": 100000}, {"tgl": "2026-12-08", "keg": "03.05.02.", "rek": "5.1.02.01.01.0037", "bukti": "BNU60", "idb": "12220518", "nama": "Obat Tetes Mata", "jml": 7, "keluar": 0, "harga": 50000}, {"tgl": "2026-12-08", "keg": "06.05.08.", "rek": "5.1.02.01.01.0029", "bukti": "BNU61", "idb": "11898643", "nama": "Tinta Printer", "jml": 14, "keluar": 0, "harga": 125000}, {"tgl": "2026-12-08", "keg": "06.05.08.", "rek": "5.1.02.01.01.0024", "bukti": "BNU61", "idb": "12035093", "nama": "Alat Ukur TIMBANGAN BADAN DIGITAL DEWASA", "jml": 3, "keluar": 0, "harga": 200000}, {"tgl": "2026-12-08", "keg": "06.05.08.", "rek": "5.1.02.01.01.0030", "bukti": "BNU62", "idb": "12199542", "nama": "Kamper", "jml": 30, "keluar": 0, "harga": 30000}, {"tgl": "2026-12-08", "keg": "06.05.08.", "rek": "5.1.02.01.01.0030", "bukti": "BNU62", "idb": "12199540", "nama": "Tissue", "jml": 25, "keluar": 0, "harga": 30000}, {"tgl": "2026-12-08", "keg": "08.04.06.", "rek": "5.1.02.01.01.0026", "bukti": "BNU64", "idb": "12197150", "nama": "Fotocopy", "jml": 3018, "keluar": 0, "harga": 300}], "tahunan": {"periode": "Periode: 2025-01-01 s/d 2025-12-31", "rows": [["5.01.02.01.01.0024 Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor", "BALLPOINT 2024", 11, 0], ["5.01.02.01.01.0026 Belanja Alat/Bahan untuk Kegiatan Kantor- Bahan Cetak", "FOTOCOPY", 950, 950], ["5.01.02.01.01.0026 Belanja Alat/Bahan untuk Kegiatan Kantor- Bahan Cetak", "BUKU AGENDA RAMADHAN", 222, 222], ["5.01.02.01.01.0024 Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Tulis Kantor", "PENGGARIS PLASTIK 2024", 11, 0], ["5.01.02.01.01.0037 Belanja Obat-Obatan-Obat", "ALKOHOL", 24, 24], ["5.01.02.01.01.0031 Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Listrik", "ISOLASI", 6, 6], ["5.01.02.01.01.0031 Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Listrik", "KABEL LISTRIK", 50, 50], ["5.01.02.01.01.0031 Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Listrik", "KABEL ROLL", 1, 1], ["5.01.02.01.01.0031 Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Listrik", "KLEM", 10, 10], ["5.01.02.01.01.0031 Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Listrik", "LAMPU LED", 15, 15], ["5.01.02.01.01.0031 Belanja Alat/Bahan untuk Kegiatan Kantor-Alat Listrik", "STOP KONTAK", 4, 4], ["5.01.02.01.01.0026 Belanja Alat/Bahan untuk Kegiatan Kantor- Bahan Cetak", "FOTOCOPY", 110, 110], ["5.01.02.01.01.0026 Belanja Alat/Bahan untuk Kegiatan Kantor- Bahan Cetak", "FC. SOAL UJIAN SEKOLAH", 6660, 6660]]}};
+const $=s=>document.querySelector(s);
+const BLN='Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember'.split(' ');
+const ID={sekolah:['Nama sekolah',''],desa:['Desa/Kecamatan','Babelan'],kab:['Kabupaten','Bekasi'],prov:['Provinsi','Jawa Barat'],npsn:['NPSN',''],bulan:['Bulan (1-12)','12'],tahun:['Tahun','2026'],tempat:['Tempat tanda tangan','Babelan'],tgl:['Tanggal tanda tangan','2026-12-31'],kepala:['Kepala Sekolah','ALDI'],nipk:['NIP Kepala','1111111111111111111111'],bend:['Bendahara','MARKONAH'],nipb:['NIP Bendahara','8888888888888888'],pengurus:['Pengurus Barang / Pihak Kedua',''],nipp:['NIP Pengurus',''],bast_tgl:['Tanggal berita acara','2026-12-08'],jab1:['Jabatan Pihak Pertama','Kepala Sekolah'],jab2:['Jabatan Pihak Kedua','Penata Layanan Operasional']};
+let S={id:{},items:SEED.items,tahunan:SEED.tahunan},tab=0;
+for(const k in ID)S.id[k]=ID[k][1];
+try{const v=JSON.parse(localStorage.getItem('bhp'));if(v&&v.items){S=v;for(const k in ID)S.id[k]??=ID[k][1]}}catch(e){}
+const save=()=>{try{localStorage.setItem('bhp',JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=v=>(+v||0).toLocaleString('id-ID');
+const tg=d=>{const[y,m,h]=String(d).split('-');return h?`${+h} ${BLN[m-1]} ${y}`:d};
+const periode=()=>`BULAN ${(BLN[S.id.bulan-1]||'').toUpperCase()} TAHUN ${esc(S.id.tahun)}`;
+const list=()=>S.items.filter(x=>{const[y,m]=x.tgl.split('-');return +y==S.id.tahun&&+m==S.id.bulan});
+const table=(h,rows,foot='')=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>typeof c=='number'?`<td class="r">${n(c)}</td>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}">Belum ada data untuk ditampilkan.</td></tr>`}${foot}</table>`;
+const who=(a,j,nm,nip)=>`<div>${a}<br>${j}<u>${esc(nm)||'……………………'}</u>NIP. ${esc(nip)}</div>`;
+const sign=(k='bend',j='Bendahara,',nip='nipb')=>`<div class="sign">${who('Menyetujui,','Kepala Sekolah',S.id.kepala,S.id.nipk)}${who(`${esc(S.id.tempat)}, ${tg(S.id.tgl)}`,j,S.id[k],S.id[nip])}</div>`;
+const head=t=>`<h2>${t}</h2><table class="plain">${['sekolah','desa','kab','prov','npsn'].map(k=>`<tr><td style="width:150px">${ID[k][0]}</td><td>: ${esc(S.id[k])}</td></tr>`).join('')}</table><b>${periode()}</b><br>Sumber Dana: BOSP Reguler Perubahan`;
+const DOC=[
+['Rekap realisasi',()=>pages(groups(),g=>head('REKAPITULASI REALISASI BELANJA DANA BOSP (BARANG HABIS PAKAI)')+info(g)+table(['No. Bukti','ID Barang','Uraian','Jumlah','Harga Satuan','Realisasi'],g.L.map(x=>[x.bukti,x.idb,x.nama,+x.jml,+x.harga,x.jml*x.harga]),foot(5,[sum(g.L,x=>x.jml*x.harga)]))+sign())],
+['Persediaan',()=>pages(groups(),g=>head('LAPORAN BARANG PERSEDIAAN '+esc(namaRek(g.rek).toUpperCase()))+info(g)+table(['No','Nama Barang','Masuk','Keluar','Sisa','Harga Satuan','Nilai Sisa (Rp)'],g.L.map((x,i)=>[i+1,x.nama,+x.jml,+x.keluar,x.jml-x.keluar,+x.harga,(x.jml-x.keluar)*x.harga]),foot(2,[sum(g.L,x=>+x.jml),sum(g.L,x=>+x.keluar),sum(g.L,x=>x.jml-x.keluar),'',sum(g.L,x=>(x.jml-x.keluar)*x.harga)]))+sign('pengurus','Pengurus Barang,','nipp'))],
+['Rincian keluar',()=>pages(groups(shown().filter(x=>+x.keluar)),g=>head('RINCIAN KELUAR BARANG '+esc(namaRek(g.rek).toUpperCase()))+info(g)+table(['No','Nama Barang','Jumlah Keluar','Harga Satuan','Nilai (Rp)'],g.L.map((x,i)=>[i+1,x.nama,+x.keluar,+x.harga,x.keluar*x.harga]),foot(2,[sum(g.L,x=>+x.keluar),'',sum(g.L,x=>x.keluar*x.harga)]))+sign('pengurus','Pengurus Barang,','nipp'))],
+['Berita acara',()=>pages(bastSets(),set=>{const i={...S.id,bast_tgl:set.tgl},p=(nm,nip,j,k)=>`<table class="plain"><tr><td style="width:90px">Nama</td><td>: <b>${esc(nm)}</b></td></tr><tr><td>NIP</td><td>: ${esc(nip)}</td></tr><tr><td>Jabatan</td><td>: ${esc(j)}</td></tr></table><p style="margin:18px 0">Selanjutnya disebut ${k}</p>`,s=(a,k,nm,nip)=>`<div style="text-align:left">${a}<br>${k}<u>${esc(nm)||'……………………'}</u>NIP. ${esc(nip)}</div>`;
+return `<h2>BERITA ACARA SERAH TERIMA BARANG</h2><p>${opening(i.bast_tgl)}</p>${p(i.kepala,i.nipk,i.jab1,'PIHAK PERTAMA')}${p(i.pengurus,i.nipp,i.jab2,'PIHAK KEDUA')}<p>${T1} ${T2}</p><table><tr><th>No</th><th>Nama Barang</th><th>Jumlah</th></tr><tr><td></td><td></td><td></td></tr>${set.rows.map((r,x)=>`<tr><td>${x+1}</td><td>${esc(r[0])}</td><td>${(+r[1]).toFixed(2)}</td></tr>`).join('')}</table><p>${E1.slice(0,-1)}-${E2}</p><div class="sign" style="justify-content:space-around">${s('Yang Menyerahkan:','PIHAK PERTAMA',i.kepala,i.nipk)}${s('Yang Menerima:','PIHAK KEDUA',i.pengurus,i.nipp)}</div>`})],
+['Rekap Excel tahunan',()=>`<h2>REKAP BARANG</h2><p style="text-align:center">${esc(S.tahunan.periode)}</p>${table(['No','Kode Rekening','Nama Barang','Masuk','Keluar','Sisa'],S.tahunan.rows.map((r,i)=>[i+1,r[0],r[1],r[2],r[3],r[2]-r[3]]))}${sign('pengurus','Pengurus Barang,','nipp')}`],
+['Rekap semua barang',()=>`<h2>REKAP SEMUA BARANG</h2>${table(['No','Tanggal','Kode Kegiatan','Kode Rekening','Nama Barang','Masuk','Keluar','Sisa','Nilai Sisa (Rp)'],S.items.map((x,i)=>[i+1,tg(x.tgl),x.keg,x.rek+' '+namaRek(x.rek),x.nama,+x.jml,+x.keluar,x.jml-x.keluar,(x.jml-x.keluar)*x.harga]),foot(5,[sum(S.items,x=>+x.jml),sum(S.items,x=>+x.keluar),sum(S.items,x=>x.jml-x.keluar),sum(S.items,x=>(x.jml-x.keluar)*x.harga)]))}${sign('pengurus','Pengurus Barang,','nipp')}`]];
+const bastSets=()=>S.bast?[{tgl:S.id.bast_tgl,rows:S.bast}]:groups().map(g=>({tgl:g.tgl,rows:g.L.map(x=>[x.nama,x.jml])}));
+const FL={tgl:'',keg:'',rek:''};
+const REK={'0024':'Alat Tulis Kantor','0025':'Kertas dan Cover','0026':'Bahan Cetak','0027':'Benda Pos','0029':'Bahan Komputer','0030':'Perabot Kantor','0031':'Alat Listrik','0037':'Obat-obatan'};
+const kode=r=>String(r).slice(-4),namaRek=r=>S.nama?.[r]??REK[kode(r)]??'',namaKeg=k=>S.nama?.[k]??'';
+const shown=()=>list().filter(x=>Object.keys(FL).every(k=>!FL[k]||x[k]==FL[k]));
+function groups(L=shown()){const m=new Map();for(const x of L){const k=[x.rek,x.keg,x.tgl].join('|');if(!m.has(k))m.set(k,{rek:x.rek,keg:x.keg,tgl:x.tgl,L:[]});m.get(k).L.push(x)}return[...m].sort((a,b)=>a[0].localeCompare(b[0])).map(a=>a[1])}
+const info=g=>`<table class="plain"><tr><td style="width:150px">Kode Rekening</td><td>: ${esc(g.rek)} ${esc(namaRek(g.rek))}</td></tr><tr><td>Kode Kegiatan</td><td>: ${esc(g.keg)} ${esc(namaKeg(g.keg))}</td></tr><tr><td>Tanggal Belanja</td><td>: ${tg(g.tgl)}</td></tr></table>`;
+const pages=(G,f)=>G.map(g=>`<section class="pg">${f(g)}</section>`).join('')||'<p>Belum ada data untuk pilihan ini.</p>';
+const sum=(L,f)=>L.reduce((a,x)=>a+f(x),0);
+const foot=(span,v)=>`<tr><th colspan="${span}">Jumlah</th>${v.map(x=>`<th class="r">${x===''?'':n(x)}</th>`).join('')}</tr>`;
+const total=()=>shown().reduce((a,x)=>a+x.jml*x.harga,0);
+function filters(){const el=$('#filter');if(tab>3){el.innerHTML='';return}
+if(tab==3&&S.bast){el.innerHTML='<div class="box">Menampilkan berita acara hasil impor. <button id="back">Pakai data BHP</button></div>';return}
+const L=list(),sel=(k,label,nm)=>{const v=[...new Set(L.map(x=>x[k]))].sort();if(FL[k]&&!v.includes(FL[k]))FL[k]='';return`<label>${label}<select data-fl="${k}"><option value="">Semua</option>${v.map(o=>`<option value="${esc(o)}" ${FL[k]==o?'selected':''}>${esc(nm(o))}</option>`).join('')}</select></label>`};
+el.innerHTML=`<div class="box grid">${sel('tgl','Tanggal',tg)}${sel('keg','Kode kegiatan',o=>o+' '+namaKeg(o))}${sel('rek','Kode rekening',o=>kode(o)+' '+namaRek(o))}</div>`}
+function view(){filters();const L=shown();$('#paper').className=tab==3?'bast':'';let g=$('#pg');if(!g){g=document.createElement('style');g.id='pg';document.head.append(g)}g.textContent=tab==3?'@media print{@page{size:210mm 330mm;margin:12mm}}':'';$('#paper').innerHTML=DOC[tab][1]();$('#stats').innerHTML=[['Realisasi ditampilkan','Rp '+n(total())],['Jenis barang',L.length],['Sudah keluar',n(L.reduce((a,x)=>a+ +x.keluar,0))],['Sisa persediaan',n(L.reduce((a,x)=>a+(x.jml-x.keluar),0))]].map(s=>`<div>${s[0]}<b>${s[1]}</b></div>`).join('')}
+const F=[['tgl','Tanggal','date'],['keg','Kode kegiatan'],['rek','Kode rekening'],['bukti','No. bukti'],['idb','ID barang'],['nama','Uraian'],['jml','Masuk','number'],['keluar','Keluar','number'],['harga','Harga satuan','number']];
+let panel='';
+function editor(){$('#edit').innerHTML=panel=='id'?`<div class="box grid">${Object.keys(ID).map(k=>`<label>${ID[k][0]}<input data-k="${k}" value="${esc(S.id[k])}" ${k=='tgl'||k=='bast_tgl'?'type="date"':''}></label>`).join('')}</div><div class="box grid">${[...new Set(S.items.flatMap(x=>[x.rek,x.keg]))].filter(Boolean).map(c=>`<label>${c.startsWith('5.')?'Uraian rekening':'Uraian kegiatan'} ${esc(c)}<input data-nm="${esc(c)}" value="${esc(c.startsWith('5.')?namaRek(c):namaKeg(c))}"></label>`).join('')}</div>`:panel=='item'?`<div class="box"><button id="add">Tambah barang</button> <button id="all">Tandai semua sudah keluar</button> <button id="reset">Kembalikan data awal</button><table><tr>${F.map(f=>`<th>${f[1]}</th>`).join('')}<th></th></tr>${S.items.map((x,i)=>`<tr>${F.map(f=>`<td><input aria-label="${f[1]}" data-i="${i}" data-f="${f[0]}" type="${f[2]||'text'}" value="${esc(x[f[0]])}" ${f[0]=='nama'?'style="min-width:200px"':''}></td>`).join('')}<td><button data-del="${i}" aria-label="Hapus baris">✕</button></td></tr>`).join('')}</table></div>`:panel=='pdf'?`<div class="box"><label class="drop"><b>Tarik atau pilih PDF</b><br>Rekap BHP bulanan atau berita acara serah terima. Jenisnya dikenali otomatis.<input type="file" id="pdf" accept=".pdf" hidden></label><p id="msg" role="status">${esc(msg)}</p></div>`:panel=='xls'?`<div class="box"><label class="drop"><b>Pilih Excel rekap barang tahunan</b><input type="file" id="file" accept=".xlsx,.xls" hidden></label></div>`:panel=='info'?`<div class="box" role="status">${esc(msg)}</div>`:''}
+function nav(){const t=(i,l)=>`<button data-t="${i}" class="${!panel&&i==tab?'on':''}">${l}</button>`,p=(k,l)=>`<button data-p="${k}" class="${panel==k?'on':''}">${l}</button>`;
+$('#nav').innerHTML=`<h3>1. Masukkan data</h3>${p('pdf','📥 Impor PDF')}${p('xls','📗 Impor rekap Excel')}<h3>2. Lengkapi</h3>${p('id','🏫 Identitas sekolah')}${p('item','📦 Barang masuk dan keluar')}<h3>3. Periksa dokumen</h3>${[0,3,2,1,5,4].map(i=>t(i,['🧾','📋','📤','🤝','🗂️','🧮'][i]+' '+DOC[i][0])).join('')}<h3>4. Hasilkan</h3><button id="xlsx">📊 Excel persediaan (F4)</button><button id="bpdf">📄 PDF berita acara (F4)</button>`}
+let msg='';
+const say=m=>{msg=m;const e=$('#msg');if(e)e.textContent=m};
+async function readPDF(f){try{say('Membaca PDF…');const d=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,pages=[];for(let i=1;i<=d.numPages;i++)pages.push((await(await d.getPage(i)).getTextContent()).items);
+const words=pages.flat().map(i=>i.str).join(' ').replace(/\s+/g,' ');
+if(/BERITA ACARA SERAH TERIMA/i.test(words)){const B=parseBAST(pages);if(!B.rows.length)return say('Daftar barang di berita acara tidak terbaca.');Object.assign(S.id,B.id);S.bast=B.rows;save();tab=3;panel='';editor();nav();view();return}
+const R=parseBHP(pages);if(!R.items.length)return say('Tidak ada baris barang yang terbaca. Pakai PDF asli dari aplikasi, bukan hasil foto atau scan.');
+const b=R.bulan||+R.items[0].tgl.slice(5,7),y=R.tahun||R.items[0].tgl.slice(0,4);S.id.bulan=String(b);S.id.tahun=String(y);S.id.tgl=`${y}-${String(b).padStart(2,'0')}-${new Date(y,b,0).getDate()}`;
+const key=x=>[x.tgl,x.keg,x.rek,x.bukti,x.idb].join('|');R.items.forEach(x=>{const o=S.items.find(y=>key(y)==key(x));if(o)x.keluar=Math.min(o.keluar,x.jml)});FL.tgl=FL.keg=FL.rek='';const got=parseId(pages);Object.assign(S.id,got);S.bast=null;S.items=S.items.filter(x=>!x.tgl.startsWith(`${y}-${String(b).padStart(2,'0')}`)).concat(R.items);save();view();
+const bad=R.items.filter(x=>x.beda).map(x=>x.nama);say(`${R.items.length} barang ${BLN[b-1]} ${y} masuk, total Rp ${n(total())}. ${bad.length?'Periksa baris yang jumlah x harga tidak cocok: '+bad.join(', ')+'. ':''}Identitas terbaca: ${Object.keys(got).map(k=>ID[k][0]).join(', ')||'tidak ada'}. ${['sekolah','npsn','kepala','nipk','bend','nipb'].filter(k=>!got[k]).length?'Kosong di berkas, isi di Identitas sekolah: '+(['sekolah','npsn','kepala','nipk','bend','nipb'].filter(k=>!got[k]).map(k=>ID[k][0]).join(', '))+'.':''}`)}catch(e){say('PDF tidak bisa dibuka. Pastikan berkasnya PDF yang utuh dan tanpa kata sandi.')}}
+async function unduh(){try{const L=shown();if(!L.length)return alertBox('Belum ada barang pada periode ini.');const data=new Blob([await buildXlsx(ExcelJS,groups(),S.id,periode(),tg(S.id.tgl),namaRek,namaKeg).xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),filename=`Laporan_Persediaan_${BLN[S.id.bulan-1]}_${S.id.tahun}.xlsx`;
+await simpan(data,filename)}catch(e){alertBox('Excel belum terunduh. Tekan tombolnya sekali lagi.')}}
+async function unduhBA(){try{const G=bastSets();if(!G.length)return alertBox('Belum ada barang untuk berita acara.');await simpan(G.reduce((d,g)=>bastPDF(jspdf.jsPDF,{...S.id,bast_tgl:g.tgl},g.rows,d),null).output('blob'),`Berita_Acara_${S.id.tahun}_${S.id.bulan}.pdf`)}catch(e){alertBox('PDF belum terunduh. Tekan tombolnya sekali lagi.')}}
+async function simpan(data,filename){const dl=window.claude?.use?await window.claude.use('downloads'):null;if(dl)await dl.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}}
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&/\.pdf$/i.test(f.name)){panel='pdf';editor();nav();readPDF(f)}});
+const alertBox=m=>{panel='info';msg=m;editor();nav()};
+let armed=0;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.t){tab=+d.t;panel='';editor();nav()}else if(d.p){panel=d.p;msg='';editor();nav()}else if(b.id=='xlsx')unduh();else if(b.id=='bpdf')unduhBA();else if(b.id=='back')S.bast=null;
+else if(d.del){S.items.splice(+d.del,1);editor()}
+else if(b.id=='add'){S.items.push({tgl:`${S.id.tahun}-${String(S.id.bulan).padStart(2,'0')}-01`,keg:'',rek:'',bukti:'',idb:'',nama:'',jml:0,keluar:0,harga:0});editor()}
+else if(b.id=='all'){list().forEach(x=>x.keluar=x.jml);editor()}
+else if(b.id=='reset'){if(!armed){armed=1;b.textContent='Klik lagi untuk menghapus perubahan';return}armed=0;S.items=structuredClone(SEED.items);S.bast=null;S.tahunan=SEED.tahunan;editor()}
+save();view()});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.fl){FL[d.fl]=t.value;view();return}if(d.nm!==undefined){(S.nama??={})[d.nm]=t.value;save();view();return}if(d.k)S.id[d.k]=t.value;else if(d.f)S.items[d.i][d.f]=t.type=='number'?+t.value:t.value;else return;save();view()});
+document.addEventListener('change',async e=>{if(e.target.id=='pdf'){if(e.target.files[0])await readPDF(e.target.files[0]);e.target.value='';return}if(e.target.id!='file'||!e.target.files[0])return;try{const w=XLSX.read(await e.target.files[0].arrayBuffer()),a=XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1}),rows=a.filter(r=>typeof r[0]=='number'&&r[3]).map(r=>[r[1],r[3],+r[4]||0,+r[5]||0]);if(!rows.length)throw 0;S.tahunan={periode:String(a[1]?.[0]||''),rows};tab=4;panel='';editor();nav();save();view()}catch(x){$('#paper').textContent='Berkas tidak terbaca. Pakai Excel dengan kolom: No, Kode Rekening, No Urut, Nama Barang, Jumlah Masuk, Jumlah Keluar, Sisa.'}e.target.value=''});
+nav();view();
+</script></body></html>
